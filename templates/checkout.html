@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+
+    stripe-pricing-table {
+      display: block;
+      margin-top: 150px;
+    }
+  </style>
+</head>
+<body>
+<script async src="https://js.stripe.com/v3/pricing-table.js"></script>
+<stripe-pricing-table pricing-table-id="prctbl_1QicqgDe6DGZWjDF9Spszy5e"
+                      publishable-key="pk_test_51Qi3EnDe6DGZWjDFNFddKarKFWbEu2VDh2WN2JtXcmbD0KxMYCnZFbeHtfAIT0ypTkO50CB1JiMstArmmDeBZTMD00cvqBpUy7">
+</stripe-pricing-table>
+
+<script>
+  async function createCheckoutSession(planId) {
+    const response = await fetch('../create_checkout_session.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ planId })
+    });
+
+    const session = await response.json();
+    if (session.id) {
+      const stripe = Stripe('sk_test_51Qi3EnDe6DGZWjDF1e17TNzajInw2rUnJt1VhFCncFNoJrjFLXCgwJE3Y8PaTraoLEYVYujGDSam4yF2JpRYm2f000oyBCwWjC'); // Replace with your publishable key
+      stripe.redirectToCheckout({ sessionId: session.id });
+    } else {
+      alert('Unable to create checkout session.');
+    }
+  }
+
+  document.getElementById('premiumButton').onclick = () => createCheckoutSession('price_1QicJ6De6DGZWjDFGEY2E0UG');
+</script>
+
+
+</body>
+</html>

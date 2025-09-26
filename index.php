@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stripe Example</title>
+    <meta> charset="UF-8">
+</head>
+<body>
+      <h1>Stripe Example</h1>
+      <form> method="post" action="checkout.php"
+          <p>Premium Subscription</p>
+          <p><strong>US$25.00</strong></p>
+          <button>Pay</button>
+      </form>
+</body>
+</html>

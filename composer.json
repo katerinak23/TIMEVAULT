@@ -1,0 +1,8 @@
+{
+    "require": {
+        "stripe/stripe-php": "^16.4",
+      "ext-mysqli": "*",
+      "ext-json": "*",
+      "ext-fileinfo": "*"
+    }
+}

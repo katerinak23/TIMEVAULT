@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Elegant Styled Email</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            color: #2c3e50;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border: 2px solid #dcdcdc;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .header {
+            background-color: #8e44ad;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+        .sender {
+            padding: 15px;
+            background-color: #f4f4f4;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+        .envelope {
+            padding: 15px;
+            font-size: 16px;
+            color: #555;
+        }
+        .content {
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #8e44ad;
+            color: #ffffff;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header"> A Letter For You</div>
+    <div class="sender"> From: {{sender}} </div>
+    <div class="envelope">
+        <p><br></p>
+    </div>
+    <div class="content">
+        <p>{{content}}</p>
+    </div>
+    <div class="footer"> &copy; 2025 Your Company. All rights reserved. </div>
+</div>
+</body>
+</html>
